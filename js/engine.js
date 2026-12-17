@@ -390,7 +390,7 @@ function addStation(x,y,extra){const st=planStations();const s=Object.assign({id
 
 // ---------- onglets, outils ----------
 function showTab(t){if(t==='sta'){const e=$('editor');if(e&&e.getBoundingClientRect().top>innerHeight)e.scrollIntoView({block:'nearest'})}}
-const HINT={sel:'Glissez pour vous déplacer, cliquez une station pour la voir, déplacez-la en la faisant glisser.',add:'Cliquez dans une zone libre pour poser une station. Le champ de vision s\u2019affiche aussitôt.',zone:'Tracez un rectangle : la couverture et la proposition automatique se limitent à cette zone. Cliquez sans glisser pour l\u2019effacer.'};
+const HINT={sel:'Glissez pour vous déplacer. Cliquez une station pour la sélectionner ; pour la déplacer, maintenez-la 0,3 s puis faites-la glisser.',add:'Cliquez dans une zone libre pour poser une station. Le champ de vision s\u2019affiche aussitôt.',zone:'Tracez un rectangle : la couverture et la proposition automatique se limitent à cette zone. Cliquez sans glisser pour l\u2019effacer.'};
 document.querySelector('.tools').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return;tool=b.dataset.tool;for(const x of document.querySelectorAll('[data-tool]'))x.setAttribute('aria-pressed',x===b);$('hint').textContent=HINT[tool];cv.style.cursor=tool==='sel'?'grab':'crosshair'};
 $('bFit').onclick=fit;$('bFov').onclick=e=>{allFov=!allFov;e.currentTarget.setAttribute('aria-pressed',allFov);req()};
 $('stList').addEventListener('change',e=>{const id=e.target.dataset.ck;if(!id)return;toggleDone(id,e.target.checked)});
@@ -402,6 +402,14 @@ function avance(){const all=[...stations.values()],by=new Map();for(const s of a
  $('avc').innerHTML=`<div class="avc"><div>Ce plan : <b>${p[1]} / ${p[0]}</b> stations scannées</div><div class="bar"><i style="width:${pct(p[1],p[0])}%;background:var(--sky)"></i></div><div>Tout le lycée : <b>${done} / ${tot}</b> (${pct(done,tot)} %)</div><div class="bar"><i style="width:${pct(done,tot)}%;background:var(--sky)"></i></div>${rows?`<details><summary>Détail par plan</summary><table>${rows}</table></details>`:''}</div>`}
 $('avc').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goPlan(b.dataset.go)};
 $('stList').onclick=e=>{if(e.target.closest('.ck'))return;const b=e.target.closest('[data-id]');if(!b)return;const s=stations.get(b.dataset.id);if(s.id!==selId)AN={id:s.id,t0:performance.now()};selId=s.id;view.cx=s.x;view.cy=s.y;refresh()};
+let delT=0;
+$('bDelAll').onclick=()=>{const st=planStations(),b=$('bDelAll');if(!st.length){$('csvMsg').textContent='Aucune station sur ce plan.';return}
+ if(!b.dataset.arm){b.dataset.arm='1';b.textContent=`Confirmer : supprimer les ${st.length} stations de ce plan`;clearTimeout(delT);delT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Supprimer toutes les stations du plan'},5000);return}
+ clearTimeout(delT);delete b.dataset.arm;b.textContent='Supprimer toutes les stations du plan';
+ for(const s of st){stations.delete(s.id);save(s)}
+ if(CHEM.has(plan)){CHEM.delete(plan);try{const o={};for(const[k,v]of CHEM)o[k]=v;localStorage.setItem('x9chem',JSON.stringify(o))}catch(e){}if(db)db.doc('chemins/'+plan).delete().catch(()=>{})}
+ window.DUL.log&&window.DUL.log('suppr',`${st.length} stations supprimées · ${planName(plan)}`,plan);
+ selId=null;invalidate();refresh();$('csvMsg').textContent=`${st.length} stations supprimées sur ce plan.`};
 $('bRenum').onclick=()=>{const st=orderPath(planStations());st.forEach((s,i)=>{const o=Object.assign({},s,{nom:'S'+String(i+1).padStart(2,'0'),ordre:i+1,maj:Date.now()});stations.set(o.id,o);save(o)});invalidate();refresh()};
 $('bCsv').onclick=async()=>{const rows=[['Station','Plan','X','Y','Hauteur_m','Statut','Campagne','Note']];
  for(const s of[...stations.values()].sort((a,b)=>a.plan.localeCompare(b.plan)||(a.ordre||0)-(b.ordre||0)))rows.push([s.nom,s.plan,(s.x+OX).toFixed(3),(s.y+OY).toFixed(3),s.h??S.h,LBL[s.statut]||s.statut,s.campagne||'',s.note||'']);
@@ -419,21 +427,25 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const r=
  if(tool==='zone'){drag={zone:{x0:px,y0:py,x1:px,y1:py}};return}
  const s=hitStation(px,py);
  if(!s&&tool==='sel'){const g=hitGhost(px,py);if(g){const id=g.id;goPlan(g.plan).then(()=>{selId=id;const t=stations.get(id);if(t){view.cx=t.x;view.cy=t.y}showTab('sta');refresh()});return}}
- if(s&&tool!=='zone'){selId=s.id;drag={st:s.id,px,py,moved:false};refresh();return}
+ // Une station ne se déplace que si elle est déjà sélectionnée et maintenue 0,3 s : sinon le geste déplace la vue
+ if(s&&tool!=='zone'&&s.id===selId){drag={st:s.id,px,py,moved:false,armed:false,pan:1,cx:view.cx,cy:view.cy};drag.tm=setTimeout(()=>{if(drag&&drag.st===s.id&&!drag.panning){drag.armed=true;cv.style.cursor='move';$('hint').textContent='Station prête à être déplacée : faites-la glisser.'}},300);return}
+ if(s&&tool!=='zone'){drag={pan:1,px,py,cx:view.cx,cy:view.cy,moved:false,tap:s.id};return}
  drag={pan:1,px,py,cx:view.cx,cy:view.cy,moved:false}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:px,y:py});
  if(drag.pinch&&ptr.size===2){const[a,b]=[...ptr.values()];view.k=Math.max(0.3,Math.min(200,drag.k*Math.hypot(a.x-b.x,a.y-b.y)/drag.pinch));req();return}
  if(drag.zone){drag.zone.x1=px;drag.zone.y1=py;req();return}
+ if(drag.st&&!drag.armed){if(Math.hypot(px-drag.px,py-drag.py)>4){clearTimeout(drag.tm);drag.panning=true;drag.st=null;drag.moved=true}else return}
  if(drag.st){if(Math.hypot(px-drag.px,py-drag.py)>4)drag.moved=true;if(drag.moved){const o=Object.assign({},stations.get(drag.st));o.x=+wx(px).toFixed(2);o.y=+wy(py).toFixed(2);stations.set(o.id,o);drag.o=o;covDirty=true;req()}return}
  if(drag.pan){if(Math.hypot(px-drag.px,py-drag.py)>3)drag.moved=true;view.cx=drag.cx-(px-drag.px)/view.k;view.cy=drag.cy+(py-drag.py)/view.k;req()}});
-function up(e){ptr.delete(e.pointerId);if(!drag)return;const d=drag;drag=null;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+function up(e){ptr.delete(e.pointerId);if(!drag)return;const d=drag;drag=null;clearTimeout(d.tm);if(d.armed){cv.style.cursor=tool==='sel'?'grab':'crosshair';$('hint').textContent=HINT[tool]}const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
  if(d.pinch)return;
  if(d.zone){const a=d.zone;if(Math.hypot(a.x1-a.x0,a.y1-a.y0)<6)delete zone[plan];else zone[plan]={x0:wx(Math.min(a.x0,a.x1)),x1:wx(Math.max(a.x0,a.x1)),y0:wy(Math.max(a.y0,a.y1)),y1:wy(Math.min(a.y0,a.y1))};persistLocal();covDirty=true;refresh();return}
  if(d.st){if(d.moved&&d.o){d.o.maj=Date.now();save(d.o);invalidate()}select(d.st);return}
+ if(d.pan&&!d.moved&&d.tap){select(d.tap);return}
  if(d.pan&&!d.moved){if(tool==='add'){const x=wx(px),y=wy(py);let n='';if(!cur.area(x,y))n='Hors zone libre du plan : vérifier l\u2019accès.';else{for(let a=0;a<8;a++){const t=a*Math.PI/4;if(G0.ray(cur.G,x,y,Math.cos(t),Math.sin(t),0.35)<0.34){n='Trop près d\u2019un mur : décaler la station d\u2019au moins 40 cm.';break}}}const s=addStation(x,y,{note:n});select(s.id)}else{selId=null;refresh()}}}
 cv.addEventListener('pointerup',up);
 cv.addEventListener('dblclick',e=>{if(!cur||!cur.ext)return;const r=cv.getBoundingClientRect(),x=wx(e.clientX-r.left),y=wy(e.clientY-r.top);if(!SITE.fp.some(p=>inPoly(p,x,y)))return;let best=null,bd=80;for(const t of SITE.lab){if(!/^[A-L]$/.test(t[2])||t[3]<2)continue;const d=Math.hypot(t[0]-x,t[1]-y);if(d<bd&&IDX.some(l=>l.b===t[2])){bd=d;best=t[2]}}if(best)goPlan(defaultLevel(best))});
-addEventListener('keydown',e=>{if(!$('pg-plan')||$('pg-plan').hidden)return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))return;if(e.key==='PageUp'){e.preventDefault();step(1)}if(e.key==='PageDown'){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();goPlan('EXT')}});cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drag=null});
+addEventListener('keydown',e=>{if(!$('pg-plan')||$('pg-plan').hidden)return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName))return;if(e.key==='PageUp'){e.preventDefault();step(1)}if(e.key==='PageDown'){e.preventDefault();step(-1)}if(e.key==='Home'){e.preventDefault();goPlan('EXT')}});cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);if(drag)clearTimeout(drag.tm);drag=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,x=wx(px),y=wy(py);view.k=Math.max(0.3,Math.min(200,view.k*Math.exp(-e.deltaY*0.0015)));view.cx=x-(px-W/2)/view.k;view.cy=y+(py-H/2)/view.k;req()},{passive:false});
 cv.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selId){e.preventDefault();delSel()}if(e.key==='Escape'){selId=null;refresh()}const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(m){e.preventDefault();view.cx+=m[0]*60/view.k;view.cy+=m[1]*60/view.k;req()}if(e.key==='+'||e.key==='='){view.k*=1.25;req()}if(e.key==='-'){view.k/=1.25;req()}});
 

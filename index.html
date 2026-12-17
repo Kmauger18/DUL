@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/engine.css?v=4">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/engine.css?v=5">
+<link rel="stylesheet" href="css/app.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -179,6 +179,7 @@
      <h2>Stations du plan</h2>
      <ol class="st" id="stList"></ol>
      <div class="row"><button class="btn alt" id="bCsv">Exporter en CSV</button><button class="btn alt" id="bRenum">Renuméroter</button></div>
+     <button class="btn del wide" id="bDelAll">Supprimer toutes les stations du plan</button>
      <p class="note" id="csvMsg" style="margin:0"></p>
     </section>
    </aside>
@@ -288,6 +289,7 @@
       <li><b>Ouvrir un bâtiment</b> : cliquez sa lettre dans la colonne de gauche, ou double-cliquez le bâtiment sur le plan extérieur. Il s'ouvre au rez-de-chaussée.</li>
       <li><b>Changer d'étage</b> : flèches ▲ ▼ en haut à droite, ou touches <kbd>Page préc.</kbd> / <kbd>Page suiv.</kbd>.</li>
       <li><b>Fil d'Ariane</b> : « Extérieurs › Bât. C › R+1 », chaque élément est cliquable.</li>
+      <li><b>Déplacer une station</b> : cliquez-la pour la sélectionner, puis maintenez-la 0,3 s avant de la faire glisser. Sans ce maintien, le geste déplace seulement la vue.</li>
       <li><b>Autres niveaux</b> : affiche en transparence les stations des étages voisins ; cliquez-en une pour y aller.</li>
       <li>Chaque plan a sa propre adresse (ex. <code>#/plan/C-N01</code>) : partagez-la pour envoyer un collègue au bon endroit.</li>
      </ul>
@@ -311,6 +313,6 @@
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script type="module" src="js/app.js?v=4"></script>
+<script type="module" src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -94,7 +94,7 @@ table.t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowr
 .feed li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
 .feed li:last-child{border-bottom:0}
 .feed .dot{display:block;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--sky)}
-.feed .dot.scan{background:var(--ok)}.feed .dot.decoche{background:var(--amb)}.feed .dot.doc{background:var(--pink)}
+.feed .dot.scan{background:var(--ok)}.feed .dot.decoche{background:var(--amb)}.feed .dot.doc{background:var(--pink)}.feed .dot.suppr{background:#7A1E3A}
 .feed small{color:var(--mut);white-space:nowrap}
 .empty{color:var(--mut);font-size:14px;margin:0}
 .callout{border-left:4px solid var(--pink);background:#DF0D460d;padding:12px 14px;border-radius:0 6px 6px 0;font-size:14px}
