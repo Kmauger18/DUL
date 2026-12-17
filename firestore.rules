@@ -1,0 +1,61 @@
+rules_version = '2';
+// Espace projet DUL : accès réservé aux membres inscrits dans la collection « membres ».
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null && request.auth.token.email != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email.lower(); }
+    function memberPath() { return /databases/$(database)/documents/membres/$(me()); }
+    function isMember() { return verified() && exists(memberPath()); }
+    function isAdmin() { return isMember() && get(memberPath()).data.role == 'admin'; }
+
+    // Initialisation : le tout premier compte vérifié devient administrateur, une seule fois.
+    match /meta/init {
+      allow get: if signedIn();
+      allow create: if verified()
+        && !exists(/databases/$(database)/documents/meta/init)
+        && request.resource.data.par == me()
+        && getAfter(memberPath()).data.role == 'admin';
+      allow update, delete: if false;
+    }
+
+    match /membres/{email} {
+      allow get: if signedIn() && email == me();
+      allow read: if isMember();
+      allow create: if isAdmin()
+        || (verified() && email == me()
+            && !exists(/databases/$(database)/documents/meta/init)
+            && getAfter(/databases/$(database)/documents/meta/init).data.par == me()
+            && request.resource.data.role == 'admin');
+      allow update: if isAdmin()
+        // un membre peut changer son propre nom, pas son rôle
+        || (isMember() && email == me() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nom']));
+      // un administrateur ne peut pas se retirer lui-même
+      allow delete: if isAdmin() && email != me();
+    }
+
+    // Géométrie des plans du lycée : lue par l'équipe, importée par un administrateur
+    match /plans/{id} {
+      allow read: if isMember();
+      allow write: if isAdmin();
+    }
+
+    // Données de travail partagées
+    match /stations/{id} { allow read, write: if isMember(); }
+    match /chemins/{id} { allow read, write: if isMember(); }
+    match /reglages/{id} { allow read, write: if isMember(); }
+
+    match /documents/{id} {
+      allow read, create: if isMember();
+      allow update, delete: if isAdmin() || (isMember() && resource.data.parEmail == me());
+    }
+
+    // Journal d'activité : on ajoute, on ne réécrit pas l'histoire
+    match /journal/{id} {
+      allow read, create: if isMember();
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

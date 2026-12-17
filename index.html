@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DUL · Espace projet</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/engine.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1"/><path d="M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/></symbol>
+<symbol id="i-cog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2.2-2.5 4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 01-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.7 14.1a6.6 6.6 0 010-4.2V7.1H2.1a11 11 0 000 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.3 1.7l3.1-3.1A11 11 0 002.1 7.1l3.6 2.8C6.6 7.3 9.1 5.4 12 5.4z"/></symbol>
+</svg>
+
+<!-- ===================== ACCÈS ===================== -->
+<div class="gate" id="gate">
+ <div class="card reveal">
+  <img class="logo" src="assets/logo-horizontal.svg" alt="DUL Jumeau numérique" width="230" height="74">
+  <span class="lock">Accès réservé à l'équipe projet</span>
+
+  <div id="g-wait"><p>Chargement…</p></div>
+
+  <div id="g-setup" hidden>
+   <h1>Firebase n'est pas encore configuré</h1>
+   <p style="margin-top:8px">Copiez la configuration Web de votre projet Firebase dans <code>firebase-config.js</code>, puis rechargez la page. Les étapes sont dans le fichier README du dépôt.</p>
+  </div>
+
+  <form id="g-login" hidden>
+   <h1>Connexion à l'espace projet</h1>
+   <button type="button" class="btn alt wide" id="bGoogle"><svg><use href="#i-google"/></svg>Continuer avec Google</button>
+   <div class="or">ou</div>
+   <label class="fld" id="fNom" hidden>Nom affiché<input id="lNom" autocomplete="name" placeholder="Prénom Nom"></label>
+   <label class="fld">Adresse e-mail<input id="lMail" type="email" autocomplete="email" required></label>
+   <label class="fld">Mot de passe<input id="lPass" type="password" autocomplete="current-password" minlength="8" required></label>
+   <button class="btn wide" id="bLogin">Se connecter</button>
+   <div class="links"><button type="button" id="bSwap">Première connexion : créer mon mot de passe</button><button type="button" id="bReset">Mot de passe oublié</button></div>
+   <p class="msg" id="lMsg" role="status"></p>
+  </form>
+
+  <div id="g-verify" hidden>
+   <h1>Confirmez votre adresse e-mail</h1>
+   <p style="margin-top:8px">Un lien de confirmation a été envoyé à <b id="vMail"></b>. Ouvrez-le, puis revenez ici.</p>
+   <button class="btn wide" id="bVerified">J'ai confirmé mon adresse</button>
+   <div class="links"><button type="button" id="bResend">Renvoyer le lien</button><button type="button" data-out>Changer de compte</button></div>
+   <p class="msg" id="vMsg" role="status"></p>
+  </div>
+
+  <div id="g-pending" hidden>
+   <h1>Accès en attente</h1>
+   <p style="margin-top:8px">Le compte <b id="pMail"></b> n'est pas encore membre du projet. Demandez à un administrateur de l'ajouter depuis la page Équipe, puis rechargez.</p>
+   <button class="btn wide" id="bRetry">Réessayer</button>
+   <div class="links"><button type="button" data-out>Changer de compte</button></div>
+  </div>
+
+  <div id="g-init" hidden>
+   <h1>Initialiser l'espace projet</h1>
+   <p style="margin-top:8px">Aucun administrateur n'existe encore. Le compte <b id="iMail"></b> va devenir administrateur et pourra ensuite ajouter les membres de l'équipe.</p>
+   <button class="btn wide" id="bInit">Devenir administrateur</button>
+   <div class="links"><button type="button" data-out>Changer de compte</button></div>
+   <p class="msg" id="iMsg" role="status"></p>
+  </div>
+ </div>
+</div>
+
+<!-- ===================== APPLICATION ===================== -->
+<div class="shell" id="shell" hidden>
+ <header class="top">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  <a href="#/tableau" aria-label="Tableau de bord"><img class="logo" src="assets/logo-horizontal.svg" alt="DUL Jumeau numérique" width="118" height="38"></a>
+  <span class="envtag">Espace projet</span>
+  <span class="sp"></span>
+  <div class="sync" id="sync"><i></i><span id="syncTxt">Connexion…</span></div>
+  <div class="me">
+   <button id="meBtn" aria-haspopup="menu" aria-expanded="false"><span class="av" id="meAv">?</span><span class="who"><b id="meNom"></b><small id="meRole"></small></span></button>
+   <div class="menu" id="meMenu" role="menu" hidden>
+    <a href="#/reglages" role="menuitem">Mon compte et réglages</a>
+    <a href="#/aide" role="menuitem">Aide</a>
+    <div class="sepl"></div>
+    <button data-out role="menuitem">Se déconnecter</button>
+   </div>
+  </div>
+ </header>
+
+ <nav class="nav" id="nav" aria-label="Menu principal">
+  <a href="#/tableau" data-pg="tableau"><svg><use href="#i-home"/></svg>Tableau de bord</a>
+  <a href="#/plan" data-pg="plan"><svg><use href="#i-map"/></svg>Plan de scan</a>
+  <a href="#/avancement" data-pg="avancement"><svg><use href="#i-check"/></svg>Avancement<span class="badge" id="navTodo" hidden></span></a>
+  <a href="#/documents" data-pg="documents"><svg><use href="#i-doc"/></svg>Documents</a>
+  <div class="grp">Projet</div>
+  <a href="#/equipe" data-pg="equipe"><svg><use href="#i-users"/></svg>Équipe</a>
+  <a href="#/reglages" data-pg="reglages"><svg><use href="#i-cog"/></svg>Réglages</a>
+  <a href="#/aide" data-pg="aide"><svg><use href="#i-help"/></svg>Aide</a>
+  <div class="bottom">Lycée Dumont d'Urville-Laplace · Caen<br>Licence BIM</div>
+ </nav>
+
+ <main id="main">
+
+  <!-- Tableau de bord -->
+  <section class="page" id="pg-tableau" hidden>
+   <header><div><h1 id="hello">Bonjour</h1><p id="today"></p></div><span class="sp"></span><a class="btn blue" href="#/plan/EXT">Ouvrir le plan</a><a class="btn alt" id="resume" href="#/plan" hidden>Reprendre</a></header>
+   <div class="callout" id="noPlans" hidden>Les plans du lycée ne sont pas encore dans la base. <span id="noPlansTxt"></span></div>
+   <div class="grid g4">
+    <div class="box stat"><span>Stations scannées</span><b id="dDone">–</b><div class="bar"><i id="dBar" style="width:0"></i></div></div>
+    <div class="box stat"><span>Temps de scan restant</span><b id="dLeft">–</b><span id="dLeftTxt"></span></div>
+    <div class="box stat"><span>Plans avec des stations</span><b id="dPlans">–</b><span id="dPlansTxt"></span></div>
+    <div class="box stat"><span>À reprendre</span><b id="dRedo">–</b><span>stations signalées</span></div>
+   </div>
+   <div class="grid g32">
+    <div class="box"><h2>Par bâtiment</h2><table class="t" id="dBat"></table></div>
+    <div class="box"><h2>Activité récente</h2><ul class="feed" id="dFeed"></ul></div>
+   </div>
+  </section>
+
+  <!-- Plan de scan -->
+  <section class="pg-plan" id="pg-plan" hidden>
+   <div class="planbar">
+    <button class="extbtn" id="goExt" title="Revenir au plan extérieur (touche Début)"><svg width="16" height="16"><use href="#i-home"/></svg>Extérieurs</button>
+    <div class="crumb" id="crumb"></div>
+    <select id="pselect" aria-label="Choisir un plan"></select>
+    <span class="sp"></span>
+    <span class="lvl" role="group" aria-label="Changer de niveau"><button id="lvDown" title="Niveau inférieur (Page suivante)" aria-label="Niveau inférieur"><svg><use href="#i-down"/></svg></button><button id="lvUp" title="Niveau supérieur (Page précédente)" aria-label="Niveau supérieur"><svg><use href="#i-up"/></svg></button></span>
+   </div>
+   <nav class="pnav" id="pnav" aria-label="Bâtiments et niveaux"></nav>
+   <div class="stage" id="stage">
+    <canvas id="cv" tabindex="0" aria-label="Plan interactif : glisser pour se déplacer, molette pour zoomer"></canvas>
+    <div class="tools" role="toolbar" aria-label="Outils du plan">
+     <span class="tg" role="group" aria-label="Mode"><button data-tool="sel" aria-pressed="true">Déplacer</button><button data-tool="add" aria-pressed="false">+ Station</button><button data-tool="zone" aria-pressed="false">Zone</button></span>
+     <span class="tg" role="group" aria-label="Affichage"><button id="bFov" aria-pressed="false">Champs</button><button id="bVois" aria-pressed="true" title="Stations des niveaux voisins ; en extérieur, stations intérieures">Autres niveaux</button><button id="bChemV" aria-pressed="true">Trajet</button></span>
+     <span class="tg"><button id="bFit">Ajuster</button></span>
+    </div>
+    <div class="hint" id="hint">Glissez pour vous déplacer, molette ou pincement pour zoomer.</div>
+    <div class="legend"><span><i style="background:#9FC1FF"></i>paroi couverte</span><span><i style="background:#fff"></i>vue, densité faible</span><span><i style="background:#FF5C85"></i>non vue</span><span><i style="background:#F89406"></i>cheminement</span><span><i style="background:#9FC1FF55;height:10px"></i>champ de vision</span></div>
+    <div class="load" id="load"><span><svg viewBox="0 0 120 120" aria-hidden="true"><mask id="msb" maskUnits="userSpaceOnUse"><rect x="-5" y="-5" width="140" height="140" fill="#fff"/><ellipse cx="60.00" cy="35.00" rx="24.00" ry="13.86" fill="none" stroke="#000" stroke-width="3.40"/><line x1="60.00" y1="76.67" x2="104.00" y2="51.67" stroke="#000" stroke-width="3.40"/><line x1="60.00" y1="93.33" x2="104.00" y2="68.33" stroke="#000" stroke-width="3.40"/></mask>
+<g mask="url(#msb)"><path d="M60.00,10.00L104.00,35.00L60.00,60.00L16.00,35.00Z" fill="#FFFFFF"/><path d="M60.00,60.00L104.00,35.00L104.00,85.00L60.00,110.00Z" fill="#FFFFFF"/></g>
+<g><circle style="--d:0.00s" cx="21.50" cy="44.38" r="3.30" fill="#FFFFFF"/><circle style="--d:0.07s" cx="21.50" cy="56.88" r="3.30" fill="#FFFFFF"/><circle style="--d:0.14s" cx="21.50" cy="69.38" r="3.30" fill="#FFFFFF"/><circle style="--d:0.21s" cx="21.50" cy="81.88" r="3.30" fill="#FFFFFF"/><circle style="--d:0.07s" cx="32.50" cy="50.62" r="3.30" fill="#FFFFFF"/><circle style="--d:0.14s" cx="32.50" cy="63.12" r="3.30" fill="#FFFFFF"/><circle style="--d:0.21s" cx="32.50" cy="75.62" r="3.30" fill="#FFFFFF"/><circle style="--d:0.28s" cx="32.50" cy="88.12" r="3.30" fill="#FFFFFF"/><circle style="--d:0.14s" cx="43.50" cy="56.88" r="3.30" fill="#FFFFFF"/><circle style="--d:0.21s" cx="43.50" cy="69.38" r="3.30" fill="#FFFFFF"/><circle style="--d:0.28s" cx="43.50" cy="81.88" r="3.30" fill="#FFFFFF"/><circle style="--d:0.35s" cx="43.50" cy="94.38" r="3.30" fill="#FFFFFF"/><circle style="--d:0.21s" cx="54.50" cy="63.12" r="3.30" fill="#FFFFFF"/><circle style="--d:0.28s" cx="54.50" cy="75.62" r="3.30" fill="#FFFFFF"/><circle style="--d:0.35s" cx="54.50" cy="88.12" r="3.30" fill="#FFFFFF"/><circle style="--d:0.42s" cx="54.50" cy="100.62" r="3.30" fill="#FFFFFF"/></g>
+<circle cx="60.00" cy="35.00" r="7.00" fill="#FFFFFF"/></svg></span><span id="loadTxt">Chargement des plans…</span></div>
+   </div>
+   <aside class="side" id="side">
+    <section aria-label="Couverture">
+     <div class="kpis">
+      <div class="kpi big"><b id="kCov">–</b><div style="flex:1"><span id="kCovTxt">des parois visibles sont couvertes</span><div class="bar" style="margin-top:6px"><i id="kBarG" style="background:var(--sky)"></i><i id="kBarW" style="background:#9FB0D8"></i></div></div></div>
+      <div class="kpi"><b id="kSt">0</b><span>stations</span></div>
+      <div class="kpi"><b id="kTime">–</b><span>sur site</span></div>
+      <div class="kpi"><b id="kGrp">–</b><span>groupes reliés</span></div>
+     </div>
+     <p class="warn" id="kWarn" hidden></p>
+     <p class="note" id="planInfo" style="margin:0"></p>
+    </section>
+    <section>
+     <h2>Station sélectionnée</h2>
+     <div id="editor"></div>
+    </section>
+    <section>
+     <h2>Placer les stations</h2>
+     <div class="row"><button class="btn" id="bAuto">Proposer</button><button class="btn alt" id="bChem">Calculer le trajet</button></div>
+     <label class="row" style="font-size:13px;color:var(--mut)"><input type="checkbox" id="cRepl" checked> remplacer les propositions non validées</label>
+     <div class="prog" id="prog" hidden><i></i></div>
+     <p class="note" id="autoMsg" style="margin:0"></p>
+     <p class="note" id="chemMsg" style="margin:0"></p>
+    </section>
+    <section>
+     <h2>Avancement</h2>
+     <div id="avc"></div>
+    </section>
+    <section>
+     <h2>Stations du plan</h2>
+     <ol class="st" id="stList"></ol>
+     <div class="row"><button class="btn alt" id="bCsv">Exporter en CSV</button><button class="btn alt" id="bRenum">Renuméroter</button></div>
+     <p class="note" id="csvMsg" style="margin:0"></p>
+    </section>
+   </aside>
+  </section>
+
+  <!-- Avancement -->
+  <section class="page" id="pg-avancement" hidden>
+   <header><div><h1>Avancement du relevé</h1><p>Cochez les stations scannées depuis le terrain, sans passer par le plan.</p></div></header>
+   <div class="box filters">
+    <label class="fld">Bâtiment<select id="fB"><option value="">Tous</option></select></label>
+    <label class="fld">Statut<select id="fS"><option value="">Tous</option><option value="todo">Restant à scanner</option><option value="scannee">Scannées</option><option value="a-reprendre">À reprendre</option><option value="proposee">Proposées</option><option value="validee">Validées</option></select></label>
+    <label class="fld">Campagne<select id="fC"><option value="">Toutes</option></select></label>
+    <span style="flex:1"></span>
+    <p class="note" id="fCount" style="margin:0 0 10px"></p>
+   </div>
+   <div class="box" style="padding:0 0 4px;overflow:auto"><table class="t" id="aTab"></table></div>
+  </section>
+
+  <!-- Documents -->
+  <section class="page" id="pg-documents" hidden>
+   <header><div><h1>Documents du projet</h1><p>Fiches, plans, exports et liens vers les nuages de points, au même endroit pour toute l'équipe.</p></div></header>
+   <div class="box">
+    <h2>Ajouter</h2>
+    <form class="inline" id="docForm">
+     <label class="fld">Titre<input id="dTitre" required maxlength="120" placeholder="ex. Fiche bonnes pratiques X9"></label>
+     <label class="fld">Lien (Drive, Nextcloud…)<input id="dUrl" type="url" placeholder="https://…"></label>
+     <label class="fld">Catégorie<select id="dCat"><option>Plans</option><option>Fiches et méthodes</option><option>Nuages de points</option><option>Maquettes</option><option>Rendus</option><option>Administratif</option></select></label>
+     <button class="btn blue">Ajouter</button>
+     <label class="fld" id="dFileWrap" hidden style="grid-column:1/-1">ou un fichier (200 Mo max)<input id="dFile" type="file"></label>
+    </form>
+    <p class="note" id="docMsg"></p>
+   </div>
+   <div class="box"><div class="filters" style="margin-bottom:6px"><label class="fld">Catégorie<select id="dF"><option value="">Toutes</option></select></label></div><div id="docList"></div></div>
+  </section>
+
+  <!-- Équipe -->
+  <section class="page" id="pg-equipe" hidden>
+   <header><div><h1>Équipe</h1><p>Seules les personnes listées ici peuvent ouvrir l'espace projet.</p></div></header>
+   <div class="box" id="teamAdd" hidden>
+    <h2>Ajouter un membre</h2>
+    <form class="inline" id="teamForm">
+     <label class="fld">Adresse e-mail<input id="tMail" type="email" required></label>
+     <label class="fld">Nom<input id="tNom" placeholder="Prénom Nom"></label>
+     <label class="fld">Rôle<select id="tRole"><option value="membre">Membre</option><option value="admin">Administrateur</option></select></label>
+     <button class="btn blue">Ajouter</button>
+    </form>
+    <p class="note">La personne se connecte ensuite avec Google ou crée son mot de passe avec cette même adresse.</p>
+   </div>
+   <div class="box" style="padding:0 0 4px;overflow:auto"><table class="t" id="teamTab"></table></div>
+  </section>
+
+  <!-- Réglages -->
+  <section class="page" id="pg-reglages" hidden>
+   <header><div><h1>Réglages</h1><p>Les réglages du scanner sont partagés avec toute l'équipe.</p></div></header>
+   <div class="grid g2">
+    <div class="box"><h2>Mon compte</h2>
+     <form id="accForm" style="display:grid;gap:12px"><label class="fld">Nom affiché<input id="aNom"></label><label class="fld">Adresse e-mail<input id="aMail" disabled></label><div class="row"><button class="btn blue">Enregistrer</button><button type="button" class="btn alt" id="aReset">Changer de mot de passe</button><button type="button" class="btn del" data-out>Se déconnecter</button></div></form>
+     <p class="note" id="accMsg"></p>
+    </div>
+    <div class="box" id="plansBox"><h2>Plans du lycée</h2>
+     <p class="note" style="margin-top:0">La géométrie des plans (murs, portes, escaliers lus dans les DWG) est gardée dans Firebase, pas dans le dépôt public. Importez le fichier <code>plans_DUL.json</code> du dossier Drive du projet.</p>
+     <p class="note" id="plansState"></p>
+     <label class="fld" id="plansPick">Fichier plans_DUL.json<input type="file" id="plansFile" accept=".json,application/json"></label>
+     <div class="prog" id="plansProg" hidden><i></i></div>
+     <p class="note" id="plansMsg"></p>
+    </div>
+   </div>
+   <div class="box"><section id="p-reg"><div class="grid g2" style="align-items:start"><div>
+<h2>Scanner</h2>
+<label class="f">Version du X9<select id="s_modele"><option value="corelt">Core LT, 40 m</option><option value="core">Core, 80 m</option><option value="premium">Premium, 150 m</option></select></label>
+<label class="f">Portée de travail extérieur (m)<input type="number" id="s_rExt" min="2" max="150" step="1"></label>
+<label class="f">Portée de travail intérieur (m)<input type="number" id="s_rInt" min="1" max="80" step="0.5"></label>
+<label class="f">Mode en extérieur<select id="s_profExt"></select></label>
+<label class="f">Mode en intérieur<select id="s_profInt"></select></label>
+<p class="note" id="profInfo" style="margin:0 0 6px"></p>
+<label class="f">Hauteur du trépied (m)<input type="number" id="s_h" min="0.3" max="3" step="0.05"></label>
+<label class="f"><span>Incidence maximale (°)<small>angle entre le rayon et la normale au mur</small></span><input type="number" id="s_inc" min="30" max="89" step="1"></label>
+<h2 style="margin-top:12px">Densité</h2>
+<label class="f"><span>Espacement visé sur les parois (mm)<small>pour une modélisation LOD 300/350</small></span><input type="number" id="s_cible" min="2" max="100" step="1"></label>
+</div><div><h2>Recalage</h2>
+<label class="f"><span>Distance max entre stations reliées (ext.)</span><input type="number" id="s_lExt" min="3" max="80" step="1"></label>
+<label class="f"><span>Distance max entre stations reliées (int.)</span><input type="number" id="s_lInt" min="2" max="40" step="0.5"></label>
+<label class="f"><span>Recouvrement minimal (%)<small>fiche Trimble : au moins 30 % de points communs</small></span><input type="number" id="s_ov" min="0" max="90" step="1"></label>
+<h2 style="margin-top:12px">Calcul automatique</h2>
+<label class="f"><span>Station à chaque porte<small>fiche Trimble : centre des pièces et chaque embrasure</small></span><select id="s_porte"><option value="1">oui</option><option value="0">non</option></select></label>
+<label class="f"><span>Stations d'escalier<small>palier d'étage et palier intermédiaire</small></span><select id="s_esc"><option value="1">oui</option><option value="0">non</option></select></label>
+<label class="f">Pas de la grille ext. (m)<input type="number" id="s_pExt" min="2" max="15" step="0.5"></label>
+<label class="f">Pas de la grille int. (m)<input type="number" id="s_pInt" min="0.6" max="5" step="0.1"></label>
+<label class="f">Couverture visée (%)<input type="number" id="s_obj" min="50" max="100" step="1"></label>
+<label class="f">Nombre max de stations<input type="number" id="s_max" min="1" max="200" step="1"></label>
+<h2 style="margin-top:12px">Temps sur site</h2>
+<label class="f">Mise en station + déplacement (min)<input type="number" id="s_tSet" min="0" max="20" step="0.5"></label>
+<h2 style="margin-top:12px">Obstacles en extérieur</h2>
+<label class="f">Les clôtures bloquent<select id="s_clot"><option value="1">oui</option><option value="0">non</option></select></label>
+<label class="f">Les arbres bloquent<select id="s_arbr"><option value="1">oui</option><option value="0">non</option></select></label>
+
+</div></div></section></div>
+  </section>
+
+  <!-- Aide -->
+  <section class="page" id="pg-aide" hidden>
+   <header><div><h1>Aide et méthode</h1><p>Ce que calcule l'outil et les règles de la fiche Trimble appliquées.</p></div></header>
+   <div class="grid g2">
+    <div class="box"><h2>Se déplacer dans les plans</h2>
+     <ul style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px">
+      <li><b>Extérieurs</b> : le bouton en haut à gauche du plan ramène toujours au plan masse (touche <kbd>Début</kbd>).</li>
+      <li><b>Ouvrir un bâtiment</b> : cliquez sa lettre dans la colonne de gauche, ou double-cliquez le bâtiment sur le plan extérieur. Il s'ouvre au rez-de-chaussée.</li>
+      <li><b>Changer d'étage</b> : flèches ▲ ▼ en haut à droite, ou touches <kbd>Page préc.</kbd> / <kbd>Page suiv.</kbd>.</li>
+      <li><b>Fil d'Ariane</b> : « Extérieurs › Bât. C › R+1 », chaque élément est cliquable.</li>
+      <li><b>Autres niveaux</b> : affiche en transparence les stations des étages voisins ; cliquez-en une pour y aller.</li>
+      <li>Chaque plan a sa propre adresse (ex. <code>#/plan/C-N01</code>) : partagez-la pour envoyer un collègue au bon endroit.</li>
+     </ul>
+    </div>
+    <div class="box">
+<h2>Ce que calcule l'app</h2>
+<details open><summary>Champ de vision</summary><p>Depuis chaque station, 720 rayons partent sur 360° jusqu'à la portée de travail et s'arrêtent sur le premier mur ou cloison du plan DWG. Les baies de portes sont traitées comme ouvertes, le mobilier n'existe pas dans les plans.</p></details>
+<details><summary>Couverture des parois</summary><p>Chaque mur est découpé en points tous les 30 cm (intérieur) ou 60 cm (extérieur), sur ses deux faces. Un point est couvert s'il est en vue directe, entre 0,6 m et la portée, et vu sous une incidence inférieure au maximum. En bleu ciel : densité suffisante. En blanc : vu, mais plus espacé que visé. En rose : jamais vu.</p></details>
+<details><summary>Liaisons de recalage</summary><p>Deux stations sont reliées si elles se voient, sont à moins de la distance maximale et partagent assez de points : le recouvrement est estimé sur le sol, le plafond et les murs visibles par les deux, comme dans le nuage réel. C'est une règle de planification pour le recalage automatique dans Perspective, pas une valeur constructeur. Une station isolée demandera des cibles ou un recalage manuel.</p></details>
+<details><summary>Zone aveugle</summary><p>Le X9 couvre 360° × 282° : il reste un cône de 78° sous l'appareil, soit un disque non scanné au sol d'environ 1,3 m de rayon pour un trépied à 1,6 m. Les stations voisines le comblent.</p></details>
+<details><summary>Proposition automatique</summary><p>L'app pose une grille de positions candidates dans les zones libres, calcule ce que voit chacune, puis choisit une à une celle qui ajoute le plus de parois nouvelles tout en restant reliée aux stations déjà choisies. Quand plus aucune station reliée n'apporte assez, elle peut ajouter une station isolée, signalée en rose. Le calcul ignore la hauteur : toitures, plafonds et dessus de mobilier sont hors du modèle.</p></details>
+<details open><summary>Règles de la fiche Trimble appliquées</summary><p>Une station au centre de chaque pièce et une à chaque embrasure de porte (losanges sur le plan, portes lues dans les DWG ; ajoutez à la main celles qui manquent). Au moins 30 % de points communs entre deux positions. Escaliers : une station en début, au milieu et en fin de volée pour passer d'un étage à l'autre. Commencer par 3 positions en mode classique avant le scan d'intérieur, dans une pièce ouverte et riche en géométrie. Éviter de viser un miroir. 250 scans au plus par projet Perspective.</p></details>
+<details><summary>Escaliers, cheminement, suivi</summary><p>Escaliers : l'app pose une station sur le palier d'étage et une sur le palier intermédiaire de chaque cage (triangles) ; le palier de l'étage suivant est sur le plan du dessus, ce qui donne début, milieu et fin de volée. Cheminement : plus court trajet à pied entre stations, calculé sur une grille qui évite murs et bâtiments, ordre optimisé puis stations renumérotées. Suivi : cochez les stations scannées dans l'onglet Stations ; le bouton « Autres niveaux » montre les stations des niveaux voisins et, sur le plan extérieur, toutes les stations intérieures (cliquez-en une pour ouvrir son niveau).</p></details>
+<details><summary>Sources et repère</summary><p>Plan masse : plan lycee laplace2.dwg. Niveaux : plans 09N… de chaque bâtiment (dossier LYCEE DDL › Plans par bâtiment). Coordonnées exportées dans le repère des DWG (X ≈ 403 700, Y ≈ 169 700), qui correspond vraisemblablement au Lambert I Nord ; à confirmer et transformer en Lambert-93 avant implantation.</p></details>
+<details><summary>Caractéristiques du X9 utilisées</summary><p>Version Core : portée 0,6 à 80 m. Champ 360° × 282°. Profils de la fiche bonnes pratiques : Standard 2 min = 2 min 03 et 8 mm à 10 m (26 mm à 35 m, 60 mm à 80 m) ; scan d'intérieur = 50 s, 15 mm à 10 m, portée 30 m.</p></details>
+</div>
+   </div>
+  </section>
+
+ </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

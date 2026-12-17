@@ -1,0 +1,18 @@
+rules_version = '2';
+// Cloud Storage (formule Blaze uniquement) : fichiers du projet, réservés aux membres.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isMember() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && firestore.exists(/databases/(default)/documents/membres/$(request.auth.token.email.lower()));
+    }
+    match /projet/{file} {
+      allow read: if isMember();
+      // 200 Mo maximum par fichier : les nuages de points restent sur le disque du projet
+      allow create: if isMember() && request.resource.size < 200 * 1024 * 1024;
+      allow delete: if isMember();
+      allow update: if false;
+    }
+    match /{all=**} { allow read, write: if false; }
+  }
+}
