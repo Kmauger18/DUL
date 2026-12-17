@@ -23,7 +23,6 @@ class Fb {
 
   // ---------- comptes ----------
   onUser(cb) { return Au.onAuthStateChanged(this.auth, cb); }
-  google() { const p = new Au.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return Au.signInWithPopup(this.auth, p); }
   login(email, pass) { return Au.signInWithEmailAndPassword(this.auth, low(email), pass); }
   async signup(email, pass, nom) {
     const c = await Au.createUserWithEmailAndPassword(this.auth, low(email), pass);
@@ -36,7 +35,7 @@ class Fb {
   async reload() { await Au.reload(this.auth.currentUser); await this.auth.currentUser.getIdToken(true); return this.auth.currentUser; }
   logout() { return Au.signOut(this.auth); }
   rename(nom) { return Au.updateProfile(this.auth.currentUser, { displayName: nom }); }
-  needsVerify(u) { return !u.emailVerified && u.providerData.some(p => p.providerId === 'password'); }
+  needsVerify(u) { return !u.emailVerified; }
 
   // ---------- accès ----------
   async member(email) { const s = await F.getDoc(F.doc(this.fs, 'membres', low(email))); return s.exists() ? s.data() : null; }

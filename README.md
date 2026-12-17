@@ -32,8 +32,8 @@ L'accès est réservé aux membres inscrits dans la page **Équipe**. Le dépôt
 ### 1. Projet Firebase (formule Spark, gratuite)
 
 1. Sur https://console.firebase.google.com, créez un projet, par exemple `dul-lycee`. Google Analytics n'est pas utile.
-2. **Paramètres du projet › Général › Vos applications › Web (`</>`)** : créez une application Web. Copiez l'objet `firebaseConfig` dans `firebase-config.js`.
-3. **Authentication › Commencer › Méthode de connexion** : activez **Google** et **Adresse e-mail/Mot de passe**.
+2. **Projet créé : `dul-espace-projet`.** **Paramètres du projet › Général › Vos applications › Web (`</>`)** : créez une application Web. Copiez l'objet `firebaseConfig` dans `firebase-config.js`.
+3. **Authentication › Commencer › Méthode de connexion** : activez **Adresse e-mail/Mot de passe** (pas de connexion Google).
 4. **Authentication › Paramètres › Domaines autorisés** : ajoutez `dul.kmauger.com`.
 5. **Firestore Database › Créer une base de données** : choisissez le mode production et la région `europe-west9` (Paris).
 6. **Firestore › Règles** : collez le contenu de `firestore.rules`, puis **Publier**.
@@ -48,10 +48,10 @@ Comme le compte GitHub sert déjà `kmauger.com`, le domaine `dul.kmauger.com` e
 
 ### 3. Premier accès
 
-1. Ouvrez `https://dul.kmauger.com` et connectez-vous. Avec un mot de passe, confirmez d'abord l'adresse e-mail.
+1. Ouvrez `https://dul.kmauger.com` et cliquez sur « Première connexion : créer mon mot de passe », puis confirmez l'adresse e-mail avec le lien reçu.
 2. Comme aucun administrateur n'existe encore, l'écran propose **Devenir administrateur**. Faites-le tout de suite.
 3. Dans **Réglages › Plans du lycée**, importez `plans_DUL.json`, qui se trouve dans le dossier Drive du projet (`05 WEB`).
-4. Dans **Équipe**, ajoutez l'adresse e-mail de chaque membre. Il se connecte ensuite avec Google, ou crée son mot de passe avec cette même adresse.
+4. Dans **Équipe**, ajoutez l'adresse e-mail de chaque membre. Il crée ensuite son mot de passe avec cette même adresse.
 
 ## Données (Firestore)
 

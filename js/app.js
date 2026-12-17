@@ -30,7 +30,7 @@ function gate(which) {
 const ERR = {
   'auth/invalid-credential': 'Adresse ou mot de passe incorrect.', 'auth/wrong-password': 'Adresse ou mot de passe incorrect.', 'auth/user-not-found': 'Aucun compte avec cette adresse : utilisez « créer mon mot de passe ».',
   'auth/email-already-in-use': 'Un compte existe déjà avec cette adresse : connectez-vous ou réinitialisez le mot de passe.', 'auth/weak-password': 'Mot de passe trop court (8 caractères au moins).',
-  'auth/invalid-email': 'Adresse e-mail invalide.', 'auth/popup-closed-by-user': 'Fenêtre Google fermée avant la fin.', 'auth/popup-blocked': 'Le navigateur a bloqué la fenêtre Google : autorisez les fenêtres pour ce site.',
+  'auth/invalid-email': 'Adresse e-mail invalide.',
   'auth/unauthorized-domain': 'Ce domaine n\u2019est pas autorisé dans Firebase (Authentication › Paramètres › Domaines autorisés).', 'auth/too-many-requests': 'Trop de tentatives : réessayez dans quelques minutes.',
   'auth/network-request-failed': 'Pas de connexion réseau.', 'auth/operation-not-allowed': 'Ce mode de connexion n\u2019est pas activé dans Firebase.'
 };
@@ -49,7 +49,6 @@ function bindGate() {
     catch (er) { m.textContent = errTxt(er); }
     $('bLogin').disabled = false;
   };
-  $('bGoogle').onclick = async () => { $('lMsg').textContent = ''; try { await fb.google(); } catch (er) { $('lMsg').className = 'msg'; $('lMsg').textContent = errTxt(er); } };
   $('bReset').onclick = async () => {
     const m = $('lMsg'), a = $('lMail').value; if (!a) { m.className = 'msg'; m.textContent = 'Saisissez d\u2019abord votre adresse e-mail.'; $('lMail').focus(); return; }
     try { await fb.reset(a); m.className = 'msg ok'; m.textContent = 'Si un compte existe, un lien de réinitialisation vient d\u2019être envoyé.'; } catch (er) { m.className = 'msg'; m.textContent = errTxt(er); }
@@ -179,8 +178,6 @@ function bindShell() {
     try { await fb.rename(n); await fb.set('membres/' + DUL.user.email, { nom: n }, true); DUL.user.nom = n; $('meNom').textContent = n; $('meAv').textContent = initials(n); $('accMsg').textContent = 'Nom enregistré.'; } catch (er) { $('accMsg').textContent = 'Échec : ' + (er.code || er.message); }
   };
   $('aReset').onclick = async () => {
-    const pw = fb.auth.currentUser.providerData.some(p => p.providerId === 'password');
-    if (!pw) { $('accMsg').textContent = 'Vous vous connectez avec Google : le mot de passe se gère dans votre compte Google.'; return; }
     await fb.reset(DUL.user.email); $('accMsg').textContent = 'Lien de changement de mot de passe envoyé à ' + DUL.user.email + '.';
   };
 
