@@ -38,7 +38,13 @@ class Fb {
   needsVerify(u) { return !u.emailVerified; }
 
   // ---------- accès ----------
-  async member(email) { const s = await F.getDoc(F.doc(this.fs, 'membres', low(email))); return s.exists() ? s.data() : null; }
+  async member(email) {
+    // jeton rafraîchi : l'adresse confirmée et les droits doivent être à jour pour les règles
+    try { await this.auth.currentUser?.getIdToken(true); } catch (e) { }
+    const r = F.doc(this.fs, 'membres', low(email));
+    try { const s = await F.getDocFromServer(r); return s.exists() ? s.data() : null; }
+    catch (e) { if (e.code === 'unavailable') { const s = await F.getDoc(r); return s.exists() ? s.data() : null; } throw e; }
+  }
   async initialised() { const s = await F.getDoc(F.doc(this.fs, 'meta', 'init')); return s.exists(); }
   async bootstrap(u) {
     // Premier compte du projet : devient administrateur (une seule fois, contrôlé par les règles)
