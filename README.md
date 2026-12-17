@@ -2,7 +2,7 @@
 
 Outil interne de l'équipe du projet BIM du lycée Dumont d'Urville-Laplace (Caen) : planification et suivi du relevé au scanner **Trimble X9**, documents du projet, équipe.
 
-**Adresse : https://kmauger.com/DUL/**. Le site n'a aucune fiche sur kmauger.com : seule l'adresse est partagée.
+**Adresse : https://dul.kmauger.com**. Le site n'a aucune fiche sur kmauger.com : seule l'adresse est partagée.
 
 L'accès est réservé aux membres inscrits dans la page **Équipe**. Le dépôt est public, mais il ne contient ni données ni plans : la géométrie des plans, les stations et les documents sont dans Firebase, protégés par les règles de `firestore.rules`.
 
@@ -34,7 +34,7 @@ L'accès est réservé aux membres inscrits dans la page **Équipe**. Le dépôt
 1. Sur https://console.firebase.google.com, créez un projet, par exemple `dul-lycee`. Google Analytics n'est pas utile.
 2. **Paramètres du projet › Général › Vos applications › Web (`</>`)** : créez une application Web. Copiez l'objet `firebaseConfig` dans `firebase-config.js`.
 3. **Authentication › Commencer › Méthode de connexion** : activez **Google** et **Adresse e-mail/Mot de passe**.
-4. **Authentication › Paramètres › Domaines autorisés** : ajoutez `kmauger.com`.
+4. **Authentication › Paramètres › Domaines autorisés** : ajoutez `dul.kmauger.com`.
 5. **Firestore Database › Créer une base de données** : choisissez le mode production et la région `europe-west9` (Paris).
 6. **Firestore › Règles** : collez le contenu de `firestore.rules`, puis **Publier**.
 
@@ -44,11 +44,11 @@ Avec la Firebase CLI, l'étape 6 se fait avec `firebase deploy --only firestore:
 
 Dans **Settings › Pages** du dépôt : *Deploy from a branch*, branche `main`, dossier `/ (root)`.
 
-Comme le compte GitHub sert déjà `kmauger.com`, le site est publié tout seul à `https://kmauger.com/DUL/`.
+Comme le compte GitHub sert déjà `kmauger.com`, le domaine `dul.kmauger.com` est déclaré par le fichier `CNAME`. Le DNS pointe déjà vers GitHub Pages.
 
 ### 3. Premier accès
 
-1. Ouvrez `https://kmauger.com/DUL/` et connectez-vous. Avec un mot de passe, confirmez d'abord l'adresse e-mail.
+1. Ouvrez `https://dul.kmauger.com` et connectez-vous. Avec un mot de passe, confirmez d'abord l'adresse e-mail.
 2. Comme aucun administrateur n'existe encore, l'écran propose **Devenir administrateur**. Faites-le tout de suite.
 3. Dans **Réglages › Plans du lycée**, importez `plans_DUL.json`, qui se trouve dans le dossier Drive du projet (`05 WEB`).
 4. Dans **Équipe**, ajoutez l'adresse e-mail de chaque membre. Il se connecte ensuite avec Google, ou crée son mot de passe avec cette même adresse.
