@@ -1,5 +1,5 @@
 // DUL · espace projet : accès, navigation, pages
-import { firebaseConfig, useStorage } from '../firebase-config.js';
+import { firebaseConfig, useStorage } from '../firebase-config.js?v=3';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -103,7 +103,7 @@ async function enter(u, m) {
   renderData();
 }
 function loadEngine() {
-  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'js/engine.js'; s.onload = () => { E = window.DULENGINE; ok(); }; s.onerror = ko; document.body.appendChild(s); });
+  return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'js/engine.js?v=3'; s.onload = () => { E = window.DULENGINE; ok(); }; s.onerror = ko; document.body.appendChild(s); });
 }
 
 // ---------- navigation ----------
@@ -265,7 +265,7 @@ function renderTeam() {
 // =================== DÉMARRAGE ===================
 (async () => {
   if (!firebaseConfig.apiKey || !firebaseConfig.projectId) { gate('g-setup'); return; }
-  try { const mod = await import('./fb.js'); fb = mod.init(firebaseConfig, useStorage); }
+  try { const mod = await import('./fb.js?v=3'); fb = mod.init(firebaseConfig, useStorage); }
   catch (e) { gate('g-setup'); $('g-setup').querySelector('p').textContent = 'Firebase n\u2019a pas pu être chargé : vérifiez la connexion réseau. (' + (e.message || e) + ')'; return; }
   bindGate();
   fb.onUser(u => check(u));
